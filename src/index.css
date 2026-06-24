@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Sedgwick Ave Display";
+  src: url("/fonts/SedgwickAveDisplay-Regular.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Averia Sans Libre";
+  src: url("/fonts/AveriaSansLibre-Regular.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Averia Sans Libre";
+  src: url("/fonts/AveriaSansLibre-Bold.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Averia Sans Libre", ui-sans-serif, system-ui, sans-serif;
+  background: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-base font-bold text-slate-950 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-pink-600 focus:ring-4 focus:ring-pink-600/20;
+  }
+
+  .btn-primary {
+    @apply rounded-2xl bg-ink px-5 py-3 text-sm font-black uppercase tracking-wide text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-pink-600/30;
+  }
+
+  .btn-secondary {
+    @apply rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-black uppercase tracking-wide text-slate-900 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-pink-600/20;
+  }
+
+  .btn-danger {
+    @apply rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-black uppercase tracking-wide text-red-700 shadow-sm transition hover:bg-red-100 focus:outline-none focus:ring-4 focus:ring-red-600/20;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-900 transition hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-pink-600/20;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus:ring-4 focus:ring-pink-500/40;
+  }
+}
+
+.bingo-sheet {
+  aspect-ratio: 8.5 / 11;
+  width: min(100%, 760px);
+  margin-inline: auto;
+  background-image: url("/rnbingo-template.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.template-category-grid {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(2px, 0.42vw, 4px);
+}
+
+.template-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08em;
+  padding: 0.18rem;
+  text-align: center;
+  color: #111118;
+  font-family: "Averia Sans Libre", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.template-song-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: clamp(0.31rem, 0.78vw, 0.52rem);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+
+.template-song-artist {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 100%;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: clamp(0.31rem, 0.78vw, 0.52rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  opacity: 0.86;
+}
+
+.print-pages {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+.print-slot {
+  position: relative;
+  break-inside: avoid;
+}
+
+@page {
+  size: letter portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  body > div > header,
+  main > div[role="status"],
+  main > section > section:first-child {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  main > section {
+    display: block !important;
+  }
+
+  main > section > section {
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  main > section > section > div:first-child {
+    display: none !important;
+  }
+
+  .print-pages {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  .print-slot {
+    page-break-after: always;
+  }
+
+  .bingo-sheet {
+    box-shadow: none !important;
+    break-inside: avoid;
+    border-radius: 0 !important;
+    width: 8.5in !important;
+    height: 11in !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .template-song-title {
+    font-size: 5.4pt !important;
+  }
+
+  .template-song-artist {
+    font-size: 5.4pt !important;
+  }
+}
